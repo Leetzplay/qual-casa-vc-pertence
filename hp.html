@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz das Casas de Hogwarts</title>
+<link rel="icon" href="casas.png" type="image/png">
+
+<style>
+    body {
+        font-family: 'Georgia', serif;
+        background: url("hogwarts.jpg") center/cover no-repeat fixed;
+        color: #fff;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        animation: fadeIn 1.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; } 
+        to { opacity: 1; }
+    }
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    padding: 25px;
+    margin-top: 40px;
+
+    background: linear-gradient(145deg, rgba(15,15,15,0.92), rgba(40,40,40,0.92)),
+                url("https://i.postimg.cc/8c8fVPRh/texture-dark.jpg");
+    background-size: cover;
+
+    border-radius: 18px;
+    border: 4px solid transparent;
+
+    animation: houseGlow 6s linear infinite;
+
+    box-shadow: 0 0 25px rgba(0,0,0,0.9);
+    backdrop-filter: blur(6px);
+}
+
+/* Animação das cores das casas */
+@keyframes houseGlow {
+    0% {
+        border-color: #740001;             /* Gryffindor – Vermelho */
+        box-shadow: 0 0 20px #740001;
+    }
+    25% {
+        border-color: #1a472a;             /* Slytherin – Verde */
+        box-shadow: 0 0 20px #1a472a;
+    }
+    50% {
+        border-color: #0e1a40;             /* Ravenclaw – Azul */
+        box-shadow: 0 0 20px #0e1a40;
+    }
+    75% {
+        border-color: #ecb939;             /* Hufflepuff – Amarelo */
+        box-shadow: 0 0 20px #ecb939;
+    }
+    100% {
+        border-color: #740001;             /* Gryffindor – volta ao início */
+        box-shadow: 0 0 20px #740001;
+    }
+}
+
+.question-box {
+    background: rgba(0,0,0,0.75);
+    padding: 30px;
+    border-radius: 15px;
+
+    border: 2px solid rgba(255,255,255,0.15);
+
+    box-shadow: 
+        inset 0 0 20px rgba(0,0,0,0.6),
+        0 0 15px rgba(245, 215, 66, 0.3);
+
+    animation: fadeIn 1.2s ease-out;
+}
+
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        margin-top: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        background: #333;
+        color: #fff;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #555;
+        transform: scale(1.03);
+    }
+
+    .result {
+        margin-top: 25px;
+        font-size: 28px;
+        font-weight: bold;
+        padding: 25px;
+        border-radius: 15px;
+        display: none;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    .house-img {
+        width: 150px;
+        margin-top: 15px;
+        display: none;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        0% { filter: brightness(1); }
+        100% { filter: brightness(1.4); }
+    }
+
+    .title-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Logo redonda */
+.logo-img {
+    width: 100px;
+    height: auto;
+}
+
+/* Deixa o título sempre responsivo */
+.title-img {
+    width: 90%;
+    max-width: 440px;
+    height: auto;
+}
+
+/* Ajustes extras no celular */
+@media (max-width: 480px) {
+    .logo-img {
+        width: 80px;
+    }
+
+    .title-img {
+        width: 95%;
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h1 class="title-box">
+    <img src="CS.png" class="logo-img">
+    <img src="Titulo.png" class="title-img">
+</h1>
+
+    <div class="question-box" id="quiz-box">
+        <h2 id="question"></h2>
+        <div id="answers"></div>
+    </div>
+
+    <div class="result" id="result"></div>
+    <img id="house-img" class="house-img" src="">
+</div>
+
+<script>
+const questions = [
+    { q: "O que você mais valoriza?", a: [
+        { text: "Coragem", house: "grifinoria", score: 3 },
+        { text: "Ambição", house: "sonserina", score: 3 },
+        { text: "Inteligência", house: "corvinal", score: 3 },
+        { text: "Lealdade", house: "lufalufa", score: 3 }
+    ]},
+    { q: "Qual animal representa melhor você?", a: [
+        { text: "Leão", house: "grifinoria", score: 2 },
+        { text: "Serpente", house: "sonserina", score: 2 },
+        { text: "Águia", house: "corvinal", score: 2 },
+        { text: "Texugo", house: "lufalufa", score: 2 }
+    ]},
+    { q: "Como você reage diante de desafios?", a: [
+        { text: "Com bravura", house: "grifinoria", score: 3 },
+        { text: "Com estratégia", house: "sonserina", score: 3 },
+        { text: "Com lógica", house: "corvinal", score: 3 },
+        { text: "Com calma", house: "lufalufa", score: 3 }
+    ]},
+    { q: "Prefere trabalhar:", a: [
+        { text: "Em equipe", house: "lufalufa", score: 2 },
+        { text: "Sozinho", house: "corvinal", score: 2 },
+        { text: "Liderando", house: "grifinoria", score: 2 },
+        { text: "Controlando tudo", house: "sonserina", score: 2 }
+    ]},
+    { q: "Você é mais movido por:", a: [
+        { text: "Instinto", house: "grifinoria", score: 1 },
+        { text: "Razão", house: "corvinal", score: 1 },
+        { text: "Ambição", house: "sonserina", score: 1 },
+        { text: "Empatia", house: "lufalufa", score: 1 }
+    ]},
+    { q: "Na escola, você era:", a: [
+        { text: "Aventureiro", house: "grifinoria", score: 2 },
+        { text: "Competitivo", house: "sonserina", score: 2 },
+        { text: "Curioso", house: "corvinal", score: 2 },
+        { text: "Companheiro", house: "lufalufa", score: 2 }
+    ]},
+    { q: "Seu maior defeito seria:", a: [
+        { text: "Impulsividade", house: "grifinoria", score: 1 },
+        { text: "Orgulho", house: "sonserina", score: 1 },
+        { text: "Perfeccionismo", house: "corvinal", score: 1 },
+        { text: "Ingenuidade", house: "lufalufa", score: 1 }
+    ]},
+    { q: "O que te inspira mais?", a: [
+        { text: "Heroísmo", house: "grifinoria", score: 3 },
+        { text: "Poder", house: "sonserina", score: 3 },
+        { text: "Conhecimento", house: "corvinal", score: 3 },
+        { text: "Amizade", house: "lufalufa", score: 3 }
+    ]},
+    { q: "Que tipo de magia você escolheria?", a: [
+        { text: "Defesa", house: "grifinoria", score: 3 },
+        { text: "Feitiços Sombrio", house: "sonserina", score: 3 },
+        { text: "Encantamentos", house: "corvinal", score: 3 },
+        { text: "Magia de Cura", house: "lufalufa", score: 3 }
+    ]},
+    { q: "Como você quer ser lembrado?", a: [
+        { text: "Corajoso", house: "grifinoria", score: 2 },
+        { text: "Astuto", house: "sonserina", score: 2 },
+        { text: "Sábio", house: "corvinal", score: 2 },
+        { text: "Gentil", house: "lufalufa", score: 2 }
+    ]}
+];
+
+let current = 0;
+let score = { grifinoria:0, sonserina:0, corvinal:0, lufalufa:0 };
+
+function loadQuestion() {
+    const q = questions[current];
+    document.getElementById("question").innerText = q.q;
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.a.forEach(ans => {
+        const btn = document.createElement("button");
+        btn.textContent = ans.text;
+        btn.onclick = () => answer(ans.house, ans.score);
+        answersDiv.appendChild(btn);
+    });
+}
+
+function answer(house, value) {
+    score[house] += value;
+    current++;
+
+    if (current < questions.length) {
+        loadQuestion();
+    } else {
+        finishQuiz();
+    }
+}
+
+function finishQuiz() {
+    document.getElementById("quiz-box").style.display = "none";
+
+    const resultDiv = document.getElementById("result");
+    const img = document.getElementById("house-img");
+
+    const finalHouse = Object.keys(score).reduce((a, b) =>
+        score[a] > score[b] ? a : b
+    );
+
+    const houseNames = {
+        grifinoria: "Grifinória 🦁",
+        sonserina: "Sonserina 🐍",
+        corvinal: "Corvinal 🦅",
+        lufalufa: "Lufa-Lufa 🦡"
+    };
+
+const houseImgs = {
+    grifinoria: "Grifinoria.png",
+    sonserina: "Sonserina.png",
+    corvinal: "Corvinal.png",
+    lufalufa: "Lufalufa.png"
+};
+
+
+
+    const houseColors = {
+        grifinoria: "#9a1a1a",
+        sonserina: "#0a4d2f",
+        corvinal: "#0f1b63",
+        lufalufa: "#c9a700"
+    };
+
+    // Exibir resultado com cor
+    resultDiv.innerText = "O Chapéu Seletor diz...\n" + houseNames[finalHouse];
+    resultDiv.style.background = houseColors[finalHouse];
+    resultDiv.style.display = "block";
+
+    // Mostrar imagem
+    img.src = houseImgs[finalHouse];
+    img.style.display = "block";
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
